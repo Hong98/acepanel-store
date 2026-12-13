@@ -49,6 +49,11 @@ def save_file(rel_path: str, data: bytes) -> None:
     target = ROOT / rel_path.lstrip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
     data = data.replace(b"\r\n", b"\n")
+    if rel_path.endswith(".sh"):
+        data = data.replace(
+            b"https://dl.acepanel.net/public.sh",
+            b"https://raw.githubusercontent.com/Hong98/acepanel-store/main/dl/public.sh",
+        )
     target.write_bytes(data)
 
 
@@ -106,6 +111,21 @@ def main() -> None:
                 miss_count += 1
 
     print(f"[DL] Synced {ok_count} scripts (skipped/404: {miss_count})", flush=True)
+
+    pub = fetch_bytes(f"{DL_BASE}/public.sh")
+    if pub is not None:
+        old = b'    download_endpoint="https://$(grep download_endpoint /opt/ace/panel/storage/config.yml | awk \'{gsub(/["\'\\\'\']/,"", $2); print $2}\')"'
+        # Fallback simple line replacement for public.sh
+        pub_text = pub.decode("utf-8").replace("\r\n", "\n")
+        target_line = """    download_endpoint="https://$(grep download_endpoint /opt/ace/panel/storage/config.yml | awk '{gsub(/["'\\''']/, "", $2); print $2}')" """.rstrip()
+        replacement = """    cfg_download_endpoint="https://$(grep download_endpoint /opt/ace/panel/storage/config.yml | awk '{gsub(/["'\\''']/, "", $2); print $2}')"
+    if [[ "$cfg_download_endpoint" != *"raw.githubusercontent.com/Hong98/acepanel-store"* ]]; then
+        download_endpoint="$cfg_download_endpoint"
+    fi"""
+        if target_line in pub_text:
+            pub_text = pub_text.replace(target_line, replacement, 1)
+        save_file("dl/public.sh", pub_text.encode("utf-8"))
+        print("[DL] Synced & patched dl/public.sh", flush=True)
 
 
 if __name__ == "__main__":
