@@ -114,17 +114,34 @@ def main() -> None:
 
     pub = fetch_bytes(f"{DL_BASE}/public.sh")
     if pub is not None:
-        old = b'    download_endpoint="https://$(grep download_endpoint /opt/ace/panel/storage/config.yml | awk \'{gsub(/["\'\\\'\']/,"", $2); print $2}\')"'
-        # Fallback simple line replacement for public.sh
         pub_text = pub.decode("utf-8").replace("\r\n", "\n")
-        target_line = """    download_endpoint="https://$(grep download_endpoint /opt/ace/panel/storage/config.yml | awk '{gsub(/["'\\''']/, "", $2); print $2}')" """.rstrip()
-        replacement = """    cfg_download_endpoint="https://$(grep download_endpoint /opt/ace/panel/storage/config.yml | awk '{gsub(/["'\\''']/, "", $2); print $2}')"
-    if [[ "$cfg_download_endpoint" != *"raw.githubusercontent.com/Hong98/acepanel-store"* ]]; then
-        download_endpoint="$cfg_download_endpoint"
-    fi"""
-        if target_line in pub_text:
-            pub_text = pub_text.replace(target_line, replacement, 1)
-        save_file("dl/public.sh", pub_text.encode("utf-8"))
+        out_lines = []
+        for line in pub_text.splitlines():
+            if line.strip() == 'export setup_path="/opt/ace"':
+                out_lines.append(line)
+                out_lines.append("")
+                out_lines.append("if ! id -u www >/dev/null 2>&1; then")
+                out_lines.append("    groupadd -f www >/dev/null 2>&1 || true")
+                out_lines.append("    useradd -r -s /sbin/nologin -g www www >/dev/null 2>&1 || true")
+                out_lines.append("fi")
+                out_lines.append("")
+                out_lines.append("if ! command -v 7z >/dev/null 2>&1; then")
+                out_lines.append("    if command -v apt-get >/dev/null 2>&1; then")
+                out_lines.append("        apt-get update -y && apt-get install -y p7zip-full")
+                out_lines.append("    elif command -v dnf >/dev/null 2>&1; then")
+                out_lines.append("        dnf install -y p7zip p7zip-plugins")
+                out_lines.append("    elif command -v yum >/dev/null 2>&1; then")
+                out_lines.append("        yum install -y p7zip p7zip-plugins")
+                out_lines.append("    fi")
+                out_lines.append("fi")
+            elif line.strip().startswith('download_endpoint="https://$(grep download_endpoint'):
+                out_lines.append(line.replace('download_endpoint="https://', 'cfg_download_endpoint="https://', 1))
+                out_lines.append('    if [[ "$cfg_download_endpoint" != *"raw.githubusercontent.com/Hong98/acepanel-store"* ]]; then')
+                out_lines.append('        download_endpoint="$cfg_download_endpoint"')
+                out_lines.append("    fi")
+            else:
+                out_lines.append(line)
+        save_file("dl/public.sh", ("\n".join(out_lines) + "\n").encode("utf-8"))
         print("[DL] Synced & patched dl/public.sh", flush=True)
 
 
