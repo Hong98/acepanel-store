@@ -56,6 +56,11 @@ fi
 export download_endpoint="https://dl.acepanel.net"
 export setup_path="/opt/ace"
 
+if ! id -u www >/dev/null 2>&1; then
+    groupadd -f www >/dev/null 2>&1 || true
+    useradd -r -s /sbin/nologin -g www www >/dev/null 2>&1 || true
+fi
+
 if ! command -v 7z >/dev/null 2>&1; then
     if command -v apt-get >/dev/null 2>&1; then
         apt-get update -y && apt-get install -y p7zip-full
