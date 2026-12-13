@@ -1,0 +1,117 @@
+{
+  "message": "success",
+  "data": [
+    {
+      "id": 1,
+      "slug": "webserver",
+      "name": "Web Server",
+      "order": 0,
+      "created_at": "2025-10-01T00:00:00+08:00",
+      "updated_at": "2025-10-01T00:00:00+08:00"
+    },
+    {
+      "id": 2,
+      "slug": "database",
+      "name": "Database",
+      "order": 0,
+      "created_at": "2025-10-01T00:00:00+08:00",
+      "updated_at": "2025-10-01T00:00:00+08:00"
+    },
+    {
+      "id": 3,
+      "slug": "container",
+      "name": "Container",
+      "order": 0,
+      "created_at": "2025-10-01T00:00:00+08:00",
+      "updated_at": "2026-01-04T00:42:28+08:00"
+    },
+    {
+      "id": 4,
+      "slug": "middleware",
+      "name": "Middleware",
+      "order": 0,
+      "created_at": "2025-10-01T00:00:00+08:00",
+      "updated_at": "2025-10-01T00:00:00+08:00"
+    },
+    {
+      "id": 5,
+      "slug": "storage",
+      "name": "Storage",
+      "order": 0,
+      "created_at": "2025-10-01T00:00:00+08:00",
+      "updated_at": "2025-10-01T00:00:00+08:00"
+    },
+    {
+      "id": 6,
+      "slug": "monitor",
+      "name": "Monitor",
+      "order": 0,
+      "created_at": "2025-10-01T00:00:00+08:00",
+      "updated_at": "2025-10-01T00:00:00+08:00"
+    },
+    {
+      "id": 7,
+      "slug": "safe",
+      "name": "Security",
+      "order": 0,
+      "created_at": "2025-10-01T00:00:00+08:00",
+      "updated_at": "2025-10-01T00:00:00+08:00"
+    },
+    {
+      "id": 8,
+      "slug": "tool",
+      "name": "Utilities",
+      "order": 0,
+      "created_at": "2025-10-01T00:00:00+08:00",
+      "updated_at": "2025-10-01T00:00:00+08:00"
+    },
+    {
+      "id": 9,
+      "slug": "ai",
+      "name": "AI",
+      "order": 0,
+      "created_at": "2025-10-01T00:00:00+08:00",
+      "updated_at": "2025-10-01T00:00:00+08:00"
+    },
+    {
+      "id": 10,
+      "slug": "mail",
+      "name": "Mail",
+      "order": 0,
+      "created_at": "2025-10-01T00:00:00+08:00",
+      "updated_at": "2025-10-01T00:00:00+08:00"
+    },
+    {
+      "id": 12,
+      "slug": "game",
+      "name": "Game",
+      "order": 0,
+      "created_at": "2025-10-01T00:00:00+08:00",
+      "updated_at": "2025-10-01T00:00:00+08:00"
+    },
+    {
+      "id": 13,
+      "slug": "media",
+      "name": "Media",
+      "order": 0,
+      "created_at": "2025-10-01T00:00:00+08:00",
+      "updated_at": "2025-10-01T00:00:00+08:00"
+    },
+    {
+      "id": 14,
+      "slug": "dev",
+      "name": "Development",
+      "order": 0,
+      "created_at": "2025-10-01T00:00:00+08:00",
+      "updated_at": "2025-10-01T00:00:00+08:00"
+    },
+    {
+      "id": 15,
+      "slug": "devops",
+      "name": "DevOps",
+      "order": 0,
+      "created_at": "2025-10-01T00:00:00+08:00",
+      "updated_at": "2025-10-01T00:00:00+08:00"
+    }
+  ]
+}

@@ -1,0 +1,999 @@
+{
+  "message": "success",
+  "data": [
+    {
+      "id": 1,
+      "slug": "nginx",
+      "name": "Nginx",
+      "description": "The world's most popular web server",
+      "categories": [
+        "webserver"
+      ],
+      "depends": "let c = find([\"openresty\", \"apache\", \"openlitespeed\", \"caddy\"], # in installed); c == nil ? \"ok\" : \"can't coexist with \" + c",
+      "channels": [
+        {
+          "log": "See https://nginx.org/en/CHANGES",
+          "name": "mainline",
+          "slug": "mainline",
+          "panel": "3.0.0",
+          "update": "/nginx/update.sh",
+          "install": "/nginx/install.sh",
+          "version": "1.31.10",
+          "uninstall": "/nginx/uninstall.sh"
+        },
+        {
+          "log": "See https://nginx.org/en/CHANGES-1.30",
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/nginx/update.sh",
+          "install": "/nginx/install.sh",
+          "version": "1.30.8",
+          "uninstall": "/nginx/uninstall.sh"
+        }
+      ],
+      "downloads": 23622,
+      "order": 0,
+      "created_at": "2024-09-18T17:52:20+08:00",
+      "updated_at": "2026-12-13T10:13:44+08:00"
+    },
+    {
+      "id": 2,
+      "slug": "openresty",
+      "name": "OpenResty",
+      "description": "High-performance web platform based on NGINX and LuaJIT",
+      "categories": [
+        "webserver"
+      ],
+      "depends": "let c = find([\"nginx\", \"apache\", \"openlitespeed\", \"caddy\"], # in installed); c == nil ? \"ok\" : \"can't coexist with \" + c",
+      "channels": [
+        {
+          "log": "See https://openresty.org/en/changes.html",
+          "name": "mainline",
+          "slug": "mainline",
+          "panel": "3.0.0",
+          "update": "/openresty/update.sh",
+          "install": "/openresty/install.sh",
+          "version": "1.31.9.1",
+          "uninstall": "/openresty/uninstall.sh"
+        }
+      ],
+      "downloads": 2038,
+      "order": 1,
+      "created_at": "2024-09-18T17:52:20+08:00",
+      "updated_at": "2026-12-13T03:25:21+08:00"
+    },
+    {
+      "id": 3,
+      "slug": "apache",
+      "name": "Apache",
+      "description": "A proven, extensible web server trusted worldwide",
+      "categories": [
+        "webserver"
+      ],
+      "depends": "let c = find([\"nginx\", \"openresty\", \"openlitespeed\", \"caddy\"], # in installed); c == nil ? \"ok\" : \"can't coexist with \" + c",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/apache/update.sh",
+          "install": "/apache/install.sh",
+          "version": "2.4.71",
+          "uninstall": "/apache/uninstall.sh"
+        }
+      ],
+      "downloads": 80,
+      "order": 2,
+      "created_at": "2026-01-04T00:30:25+08:00",
+      "updated_at": "2026-12-10T23:12:49+08:00"
+    },
+    {
+      "id": 4,
+      "slug": "openlitespeed",
+      "name": "OpenLiteSpeed",
+      "description": "OpenLiteSpeed combines speed, security, scalability, optimization and simplicity in one friendly open-source package",
+      "categories": [
+        "webserver"
+      ],
+      "depends": "let c = find([\"nginx\", \"openresty\", \"apache\", \"caddy\"], # in installed); c == nil ? \"ok\" : \"can't coexist with \" + c",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/openlitespeed/update.sh",
+          "install": "/openlitespeed/install.sh",
+          "version": "1.9.5",
+          "uninstall": "/openlitespeed/uninstall.sh"
+        }
+      ],
+      "downloads": 52,
+      "order": 4,
+      "created_at": "2026-01-04T00:38:25+08:00",
+      "updated_at": "2026-12-12T01:55:29+08:00"
+    },
+    {
+      "id": 5,
+      "slug": "caddy",
+      "name": "Caddy",
+      "description": "Fast and extensible multi-platform HTTP/1-2-3 web server",
+      "categories": [
+        "webserver"
+      ],
+      "depends": "let c = find([\"nginx\", \"openresty\", \"apache\", \"openlitespeed\"], # in installed); c == nil ? \"ok\" : \"can't coexist with \" + c",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/caddy/update.sh",
+          "install": "/caddy/install.sh",
+          "version": "2.11.9",
+          "uninstall": "/caddy/uninstall.sh"
+        }
+      ],
+      "downloads": 167,
+      "order": 4,
+      "created_at": "2026-01-04T00:38:25+08:00",
+      "updated_at": "2026-12-12T14:26:03+08:00"
+    },
+    {
+      "id": 6,
+      "slug": "percona",
+      "name": "Percona",
+      "description": "A high-performance, high-availability replacement for the relational database MySQL, with features comparable to MySQL Enterprise edition",
+      "categories": [
+        "database"
+      ],
+      "depends": "let c = find([\"mysql\", \"mariadb\"], # in installed); c == nil ? \"ok\" : \"can't coexist with \" + c",
+      "channels": [
+        {
+          "log": null,
+          "name": "9.7.x",
+          "slug": "97",
+          "panel": "3.0.0",
+          "update": "/percona/update.sh",
+          "install": "/percona/install.sh",
+          "version": "9.7.2-2",
+          "uninstall": "/mysql/uninstall.sh"
+        },
+        {
+          "log": null,
+          "name": "8.4.x",
+          "slug": "84",
+          "panel": "3.0.0",
+          "update": "/percona/update.sh",
+          "install": "/percona/install.sh",
+          "version": "8.4.11-11",
+          "uninstall": "/mysql/uninstall.sh"
+        },
+        {
+          "log": null,
+          "name": "8.0.x",
+          "slug": "80",
+          "panel": "3.0.0",
+          "update": "/percona/update.sh",
+          "install": "/percona/install.sh",
+          "version": "8.0.46-39",
+          "uninstall": "/mysql/uninstall.sh"
+        },
+        {
+          "log": null,
+          "name": "5.7.x",
+          "slug": "57",
+          "panel": "3.0.0",
+          "update": "/percona/update.sh",
+          "install": "/percona/install.sh",
+          "version": "5.7.44-60",
+          "uninstall": "/mysql/uninstall.sh"
+        }
+      ],
+      "downloads": 324,
+      "order": 10,
+      "created_at": "2024-09-18T17:53:41+08:00",
+      "updated_at": "2026-12-11T20:46:14+08:00"
+    },
+    {
+      "id": 7,
+      "slug": "mysql",
+      "name": "MySQL",
+      "description": "The world's most popular open source relational database",
+      "categories": [
+        "database"
+      ],
+      "depends": "let c = find([\"mariadb\", \"percona\"], # in installed); c == nil ? \"ok\" : \"can't coexist with \" + c",
+      "channels": [
+        {
+          "log": null,
+          "name": "9.7.x",
+          "slug": "97",
+          "panel": "3.0.0",
+          "update": "/mysql/update.sh",
+          "install": "/mysql/install.sh",
+          "version": "9.7.2",
+          "uninstall": "/mysql/uninstall.sh"
+        },
+        {
+          "log": null,
+          "name": "8.4.x",
+          "slug": "84",
+          "panel": "3.0.0",
+          "update": "/mysql/update.sh",
+          "install": "/mysql/install.sh",
+          "version": "8.4.11",
+          "uninstall": "/mysql/uninstall.sh"
+        },
+        {
+          "log": null,
+          "name": "8.0.x",
+          "slug": "80",
+          "panel": "3.0.0",
+          "update": "/mysql/update.sh",
+          "install": "/mysql/install.sh",
+          "version": "8.0.46",
+          "uninstall": "/mysql/uninstall.sh"
+        },
+        {
+          "log": null,
+          "name": "5.7.x",
+          "slug": "57",
+          "panel": "3.0.0",
+          "update": "/mysql/update.sh",
+          "install": "/mysql/install.sh",
+          "version": "5.7.44",
+          "uninstall": "/mysql/uninstall.sh"
+        }
+      ],
+      "downloads": 1311,
+      "order": 11,
+      "created_at": "2024-09-18T17:53:41+08:00",
+      "updated_at": "2026-12-13T03:15:25+08:00"
+    },
+    {
+      "id": 8,
+      "slug": "mariadb",
+      "name": "MariaDB",
+      "description": "One of the most popular open source relational databases. It's made by the original developers of MySQL and guaranteed to stay open source",
+      "categories": [
+        "database"
+      ],
+      "depends": "let c = find([\"mysql\", \"percona\"], # in installed); c == nil ? \"ok\" : \"can't coexist with \" + c",
+      "channels": [
+        {
+          "log": null,
+          "name": "12.3.x",
+          "slug": "123",
+          "panel": "3.3.0",
+          "update": "/mariadb/update.sh",
+          "install": "/mariadb/install.sh",
+          "version": "12.3.3",
+          "uninstall": "/mysql/uninstall.sh"
+        },
+        {
+          "log": null,
+          "name": "11.8.x",
+          "slug": "118",
+          "panel": "3.0.0",
+          "update": "/mariadb/update.sh",
+          "install": "/mariadb/install.sh",
+          "version": "11.8.9",
+          "uninstall": "/mysql/uninstall.sh"
+        },
+        {
+          "log": null,
+          "name": "11.4.x",
+          "slug": "114",
+          "panel": "3.0.0",
+          "update": "/mariadb/update.sh",
+          "install": "/mariadb/install.sh",
+          "version": "11.4.13",
+          "uninstall": "/mysql/uninstall.sh"
+        }
+      ],
+      "downloads": 400,
+      "order": 12,
+      "created_at": "2024-09-18T17:53:41+08:00",
+      "updated_at": "2026-12-12T18:51:46+08:00"
+    },
+    {
+      "id": 9,
+      "slug": "postgresql",
+      "name": "PostgreSQL",
+      "description": "The world's most advanced open source relational database",
+      "categories": [
+        "database"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "18.x",
+          "slug": "18",
+          "panel": "3.0.0",
+          "update": "/postgresql/update.sh",
+          "install": "/postgresql/install.sh",
+          "version": "18.7",
+          "uninstall": "/postgresql/uninstall.sh"
+        }
+      ],
+      "downloads": 597,
+      "order": 20,
+      "created_at": "2024-09-18T21:21:05+08:00",
+      "updated_at": "2026-12-12T21:50:28+08:00"
+    },
+    {
+      "id": 34,
+      "slug": "mongodb",
+      "name": "MongoDB",
+      "description": "Popular open-source document database, ideal for rapid development and large-scale data storage (supports only EL 9/10, Ubuntu 22/24, and Debian 12)",
+      "categories": [
+        "database"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.1.6",
+          "update": "/mongodb/update.sh",
+          "install": "/mongodb/install.sh",
+          "version": "9.0.8",
+          "uninstall": "/mongodb/uninstall.sh"
+        }
+      ],
+      "downloads": 57,
+      "order": 30,
+      "created_at": "2026-03-27T04:09:03+08:00",
+      "updated_at": "2026-12-13T01:35:50+08:00"
+    },
+    {
+      "id": 35,
+      "slug": "clickhouse",
+      "name": "ClickHouse",
+      "description": "High-performance open-source columnar database designed for real-time analytics and fast queries on massive datasets",
+      "categories": [
+        "database"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.1.6",
+          "update": "/clickhouse/update.sh",
+          "install": "/clickhouse/install.sh",
+          "version": "26.8.30.8",
+          "uninstall": "/clickhouse/uninstall.sh"
+        }
+      ],
+      "downloads": 39,
+      "order": 40,
+      "created_at": "2026-03-27T04:10:01+08:00",
+      "updated_at": "2026-11-19T14:03:12+08:00"
+    },
+    {
+      "id": 30,
+      "slug": "elasticsearch",
+      "name": "Elasticsearch",
+      "description": "Open source, distributed search and analytics engine built for speed, scale, and AI applications",
+      "categories": [
+        "database"
+      ],
+      "depends": "\"opensearch\" not in installed ? \"ok\" : \"Can't coexist with OpenSearch\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.1.6",
+          "update": "/elasticsearch/update.sh",
+          "install": "/elasticsearch/install.sh",
+          "version": "9.5.6",
+          "uninstall": "/elasticsearch/uninstall.sh"
+        }
+      ],
+      "downloads": 20,
+      "order": 50,
+      "created_at": "2026-03-27T03:59:41+08:00",
+      "updated_at": "2026-12-06T02:03:04+08:00"
+    },
+    {
+      "id": 31,
+      "slug": "opensearch",
+      "name": "OpenSearch",
+      "description": "Open source, enterprise-grade search and observability suite that brings order to unstructured data at scale",
+      "categories": [
+        "database"
+      ],
+      "depends": "\"elasticsearch\" not in installed ? \"ok\" : \"Can't coexist with Elasticsearch\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.1.6",
+          "update": "/opensearch/update.sh",
+          "install": "/opensearch/install.sh",
+          "version": "3.10.0",
+          "uninstall": "/opensearch/uninstall.sh"
+        }
+      ],
+      "downloads": 5,
+      "order": 51,
+      "created_at": "2026-03-27T04:00:29+08:00",
+      "updated_at": "2026-11-18T23:35:05+08:00"
+    },
+    {
+      "id": 33,
+      "slug": "kafka",
+      "name": "Kafka",
+      "description": "Open-source distributed event streaming platform for high-performance data pipelines, streaming analytics, data integration, and mission-critical applications (requires JDK 17/21/25 installation)",
+      "categories": [
+        "middleware"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.1.6",
+          "update": "/kafka/update.sh",
+          "install": "/kafka/install.sh",
+          "version": "4.4.0",
+          "uninstall": "/kafka/uninstall.sh"
+        }
+      ],
+      "downloads": 27,
+      "order": 70,
+      "created_at": "2026-03-27T04:07:19+08:00",
+      "updated_at": "2026-11-19T14:03:19+08:00"
+    },
+    {
+      "id": 32,
+      "slug": "rocketmq",
+      "name": "RocketMQ",
+      "description": "Cloud-native \"messaging, eventing, streaming\" real-time data processing platform, covering cloud-edge-device collaboration scenarios (requires JDK 8 installation)",
+      "categories": [
+        "middleware"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.1.6",
+          "update": "/rocketmq/update.sh",
+          "install": "/rocketmq/install.sh",
+          "version": "5.5.1",
+          "uninstall": "/rocketmq/uninstall.sh"
+        }
+      ],
+      "downloads": 11,
+      "order": 71,
+      "created_at": "2026-03-27T04:04:26+08:00",
+      "updated_at": "2026-11-21T12:53:17+08:00"
+    },
+    {
+      "id": 10,
+      "slug": "phpmyadmin",
+      "name": "phpMyAdmin",
+      "description": "MySQL database management tool written in PHP",
+      "categories": [
+        "dev"
+      ],
+      "depends": "(\"nginx\" in installed || \"openresty\" in installed || \"apache\" in installed || \"openlitespeed\" in installed || \"caddy\" in installed) ? \"ok\" : \"requires a Web server\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/phpmyadmin/install.sh",
+          "install": "/phpmyadmin/install.sh",
+          "version": "5.2.3",
+          "uninstall": "/phpmyadmin/uninstall.sh"
+        }
+      ],
+      "downloads": 612,
+      "order": 100,
+      "created_at": "2024-09-18T21:27:34+08:00",
+      "updated_at": "2026-12-11T21:23:47+08:00"
+    },
+    {
+      "id": 36,
+      "slug": "pgadmin",
+      "name": "pgAdmin",
+      "description": "Feature-rich, open-source administration and development platform for PostgreSQL",
+      "categories": [
+        "tool",
+        "dev"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.2.6",
+          "update": "/pgadmin/update.sh",
+          "install": "/pgadmin/install.sh",
+          "version": "9.19",
+          "uninstall": "/pgadmin/uninstall.sh"
+        }
+      ],
+      "downloads": 83,
+      "order": 101,
+      "created_at": "2026-07-21T00:59:34+08:00",
+      "updated_at": "2026-12-13T07:48:11+08:00"
+    },
+    {
+      "id": 12,
+      "slug": "redis",
+      "name": "Redis",
+      "description": "An open source, network-enabled, memory-based, and persistent log-based, key-value database written in ANSI C",
+      "categories": [
+        "middleware"
+      ],
+      "depends": "\"valkey\" not in installed ? \"ok\" : \"Can't coexist with Valkey\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "8.10.x",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/redis/update.sh",
+          "install": "/redis/install.sh",
+          "version": "8.10.3",
+          "uninstall": "/redis/uninstall.sh"
+        },
+        {
+          "log": null,
+          "name": "8.8.x",
+          "slug": "oldstable",
+          "panel": "3.0.0",
+          "update": "/redis/update.sh",
+          "install": "/redis/install.sh",
+          "version": "8.8.4",
+          "uninstall": "/redis/uninstall.sh"
+        }
+      ],
+      "downloads": 973,
+      "order": 110,
+      "created_at": "2024-09-18T21:28:53+08:00",
+      "updated_at": "2026-12-13T05:41:23+08:00"
+    },
+    {
+      "id": 29,
+      "slug": "valkey",
+      "name": "Valkey",
+      "description": "Open source high-performance key/value datastore. The project is backed by the Linux Foundation, ensuring it will remain open source forever",
+      "categories": [
+        "middleware"
+      ],
+      "depends": "\"redis\" not in installed ? \"ok\" : \"Can't coexist with Redis\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.1.6",
+          "update": "/valkey/update.sh",
+          "install": "/valkey/install.sh",
+          "version": "9.1.3",
+          "uninstall": "/valkey/uninstall.sh"
+        }
+      ],
+      "downloads": 40,
+      "order": 111,
+      "created_at": "2026-03-27T03:58:17+08:00",
+      "updated_at": "2026-12-10T23:34:36+08:00"
+    },
+    {
+      "id": 21,
+      "slug": "memcached",
+      "name": "Memcached",
+      "description": "Free open source, high performance, distributed memory object caching system",
+      "categories": [
+        "middleware"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/memcached/update.sh",
+          "install": "/memcached/install.sh",
+          "version": "1.6.45",
+          "uninstall": "/memcached/uninstall.sh"
+        }
+      ],
+      "downloads": 136,
+      "order": 112,
+      "created_at": "2024-11-02T17:51:46+08:00",
+      "updated_at": "2026-12-12T19:18:58+08:00"
+    },
+    {
+      "id": 11,
+      "slug": "pureftpd",
+      "name": "Pure-FTPd",
+      "description": "Free (BSD), fast, secure, high-quality, lightweight FTP server",
+      "categories": [
+        "dev",
+        "tool"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": "Pure-FTPd is 25 years old.",
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/pureftpd/update.sh",
+          "install": "/pureftpd/install.sh",
+          "version": "1.0.54",
+          "uninstall": "/pureftpd/uninstall.sh"
+        }
+      ],
+      "downloads": 170,
+      "order": 120,
+      "created_at": "2024-09-18T21:28:21+08:00",
+      "updated_at": "2026-12-12T17:40:33+08:00"
+    },
+    {
+      "id": 17,
+      "slug": "docker",
+      "name": "Docker",
+      "description": "A tool that helps developers build, share, and run applications using containers",
+      "categories": [
+        "container",
+        "dev"
+      ],
+      "depends": "\"podman\" not in installed ? \"ok\" : \"Can't coexist with Podman\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/docker/update.sh",
+          "install": "/docker/install.sh",
+          "version": "29",
+          "uninstall": "/docker/uninstall.sh"
+        }
+      ],
+      "downloads": 1857,
+      "order": 130,
+      "created_at": "2024-09-18T21:32:38+08:00",
+      "updated_at": "2026-12-12T23:43:12+08:00"
+    },
+    {
+      "id": 18,
+      "slug": "podman",
+      "name": "Podman",
+      "description": "A tool for managing containers and images, volumes mounted into those containers, and Pods composed of containers",
+      "categories": [
+        "container",
+        "dev"
+      ],
+      "depends": "\"docker\" not in installed ? \"ok\" : \"Can't coexist with Docker\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/podman/update.sh",
+          "install": "/podman/install.sh",
+          "version": "5",
+          "uninstall": "/podman/uninstall.sh"
+        }
+      ],
+      "downloads": 220,
+      "order": 140,
+      "created_at": "2024-09-18T21:32:14+08:00",
+      "updated_at": "2026-12-12T02:27:56+08:00"
+    },
+    {
+      "id": 20,
+      "slug": "gitea",
+      "name": "Gitea",
+      "description": "An extremely easy-to-build self-service Git service, including Git hosting, code review, team collaboration, package registry, and CI/CD",
+      "categories": [
+        "dev",
+        "devops"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": "See https://github.com/go-gitea/gitea/blob/main/CHANGELOG.md",
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/gitea/update.sh",
+          "install": "/gitea/install.sh",
+          "version": "28.4.0",
+          "uninstall": "/gitea/uninstall.sh"
+        }
+      ],
+      "downloads": 88,
+      "order": 160,
+      "created_at": "2024-09-18T21:33:59+08:00",
+      "updated_at": "2026-12-11T08:15:27+08:00"
+    },
+    {
+      "id": 22,
+      "slug": "minio",
+      "name": "MinIO",
+      "description": "MinIO is a high-performance, S3-compatible object storage",
+      "categories": [
+        "tool",
+        "storage"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/minio/update.sh",
+          "install": "/minio/install.sh",
+          "version": "20261112",
+          "uninstall": "/minio/uninstall.sh"
+        }
+      ],
+      "downloads": 90,
+      "order": 161,
+      "created_at": "2025-03-28T20:55:23+08:00",
+      "updated_at": "2026-12-13T01:36:01+08:00"
+    },
+    {
+      "id": 27,
+      "slug": "prometheus",
+      "name": "Prometheus",
+      "description": "Open source metrics and monitoring for your systems and services",
+      "categories": [
+        "monitor",
+        "middleware"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": "This version includes Alertmanager 0.34.1",
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.1.6",
+          "update": "/prometheus/update.sh",
+          "install": "/prometheus/install.sh",
+          "version": "3.16.0",
+          "uninstall": "/prometheus/uninstall.sh"
+        }
+      ],
+      "downloads": 36,
+      "order": 162,
+      "created_at": "2026-03-24T23:03:20+08:00",
+      "updated_at": "2026-12-11T08:14:10+08:00"
+    },
+    {
+      "id": 28,
+      "slug": "grafana",
+      "name": "Grafana",
+      "description": "The open and composable observability platform",
+      "categories": [
+        "monitor"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.1.6",
+          "update": "/grafana/update.sh",
+          "install": "/grafana/install.sh",
+          "version": "13.3.1",
+          "uninstall": "/grafana/uninstall.sh"
+        }
+      ],
+      "downloads": 33,
+      "order": 163,
+      "created_at": "2026-03-24T23:05:23+08:00",
+      "updated_at": "2026-12-11T11:41:08+08:00"
+    },
+    {
+      "id": 13,
+      "slug": "s3fs",
+      "name": "S3fs Manager",
+      "description": "Use FUSE to mount S3-compatible storage buckets, such as Amazon S3, Alibaba Cloud OSS, Tencent Cloud COS, Qiniu Cloud Kodo, etc",
+      "categories": [
+        "tool"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": "#2765 Do not honor -o nonempty when compiled with FUSE 3",
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/s3fs/update.sh",
+          "install": "/s3fs/install.sh",
+          "version": "1.97",
+          "uninstall": "/s3fs/uninstall.sh"
+        }
+      ],
+      "downloads": 94,
+      "order": 170,
+      "created_at": "2024-09-18T21:29:46+08:00",
+      "updated_at": "2026-12-10T14:51:14+08:00"
+    },
+    {
+      "id": 16,
+      "slug": "fail2ban",
+      "name": "Fail2ban Manager",
+      "description": "Scan the system log files and find the IP addresses that have failed multiple attempts. Add these IP addresses to the firewall''s deny access list",
+      "categories": [
+        "safe",
+        "tool"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/fail2ban/update.sh",
+          "install": "/fail2ban/install.sh",
+          "version": "1",
+          "uninstall": "/fail2ban/uninstall.sh"
+        }
+      ],
+      "downloads": 742,
+      "order": 171,
+      "created_at": "2024-09-18T21:31:42+08:00",
+      "updated_at": "2026-12-13T01:42:56+08:00"
+    },
+    {
+      "id": 15,
+      "slug": "supervisor",
+      "name": "Supervisor Manager",
+      "description": "Client/Server system that allows users to monitor and control multiple processes on a UNIX-like operating system",
+      "categories": [
+        "tool"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/supervisor/update.sh",
+          "install": "/supervisor/install.sh",
+          "version": "1",
+          "uninstall": "/supervisor/uninstall.sh"
+        }
+      ],
+      "downloads": 250,
+      "order": 180,
+      "created_at": "2024-09-18T21:30:59+08:00",
+      "updated_at": "2026-12-12T22:04:22+08:00"
+    },
+    {
+      "id": 14,
+      "slug": "rsync",
+      "name": "Rsync Manager",
+      "description": "Open source tool that provides fast incremental file transfers",
+      "categories": [
+        "tool",
+        "dev"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/rsync/update.sh",
+          "install": "/rsync/install.sh",
+          "version": "1",
+          "uninstall": "/rsync/uninstall.sh"
+        }
+      ],
+      "downloads": 86,
+      "order": 185,
+      "created_at": "2024-09-18T21:30:24+08:00",
+      "updated_at": "2026-12-12T17:41:26+08:00"
+    },
+    {
+      "id": 19,
+      "slug": "frp",
+      "name": "Frp Manager",
+      "description": "High-performance reverse proxy application focused on intranet penetration",
+      "categories": [
+        "tool",
+        "dev"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/frp/update.sh",
+          "install": "/frp/install.sh",
+          "version": "0.72.0",
+          "uninstall": "/frp/uninstall.sh"
+        }
+      ],
+      "downloads": 190,
+      "order": 190,
+      "created_at": "2024-09-18T21:33:20+08:00",
+      "updated_at": "2026-12-12T17:41:32+08:00"
+    },
+    {
+      "id": 37,
+      "slug": "stalwart",
+      "name": "Stalwart",
+      "description": "All-in-one mail & collaboration server",
+      "categories": [
+        "mail"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.3.12",
+          "update": "/stalwart/update.sh",
+          "install": "/stalwart/install.sh",
+          "version": "1.1.1",
+          "uninstall": "/stalwart/uninstall.sh"
+        }
+      ],
+      "downloads": 14,
+      "order": 200,
+      "created_at": "2026-11-10T03:19:08+08:00",
+      "updated_at": "2026-12-04T17:33:15+08:00"
+    },
+    {
+      "id": 23,
+      "slug": "codeserver",
+      "name": "Code Server",
+      "description": "Code Server is a browser version of VS Code",
+      "categories": [
+        "dev"
+      ],
+      "depends": "\"ok\"",
+      "channels": [
+        {
+          "log": null,
+          "name": "stable",
+          "slug": "stable",
+          "panel": "3.0.0",
+          "update": "/code-server/update.sh",
+          "install": "/code-server/install.sh",
+          "version": "4.145.2",
+          "uninstall": "/code-server/uninstall.sh"
+        }
+      ],
+      "downloads": 40,
+      "order": 210,
+      "created_at": "2025-04-13T18:17:29+08:00",
+      "updated_at": "2026-12-12T17:41:38+08:00"
+    }
+  ]
+}
