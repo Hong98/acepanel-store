@@ -56,6 +56,16 @@ fi
 export download_endpoint="https://dl.acepanel.net"
 export setup_path="/opt/ace"
 
+if ! command -v 7z >/dev/null 2>&1; then
+    if command -v apt-get >/dev/null 2>&1; then
+        apt-get update -y && apt-get install -y p7zip-full
+    elif command -v dnf >/dev/null 2>&1; then
+        dnf install -y p7zip p7zip-plugins
+    elif command -v yum >/dev/null 2>&1; then
+        yum install -y p7zip p7zip-plugins
+    fi
+fi
+
 # 从配置文件中读取 setup_path
 if [ -f /opt/ace/panel/storage/config.yml ]; then
     cfg_download_endpoint="https://$(grep download_endpoint /opt/ace/panel/storage/config.yml | awk '{gsub(/["'\'']/, "", $2); print $2}')"
